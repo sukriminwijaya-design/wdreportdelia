@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report WD Kitty - Custom Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-image: url(https://gifdb.com/images/high/cheese-happy-jerry-cartoon-ofxcqu1emphofznf.webp);
+            background-size: cover;      /* Menutupi seluruh layar */
+            background-position: center; /* Posisi gambar di tengah */
+            background-repeat: no-repeat; /* Tidak mengulang gambar */
+            background-attachment: fixed; /* Background tetap saat scroll */
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .floating-cheese-emot {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: cartoonFloat 4s ease-in-out infinite alternate;
+            filter: drop-shadow(4px 4px 0px rgba(0, 0, 0, 0.15));
+            user-select: none;
+        }
+        @keyframes cartoonFloat {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-45px) scale(1.1) rotate(15deg); }
+        }
+        .main-card {
+            border: 6px solid #0044CC;
+            box-shadow: 8px 8px 0px #FFE600;
+        }
+        .text-outline {
+            text-shadow: 3px 3px 0px #FFE600, 5px 5px 0px #002288;
+        }
+        .btn-cartoon {
+            border: 3px solid #002277;
+            box-shadow: 4px 4px 0px #002277;
+            transition: transform .06s ease, box-shadow .06s ease, filter .2s ease;
+        }
+        .btn-cartoon:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #002277;
+        }
+        .field {
+            background: #FFFFE0;
+            border: 3px solid #0055FF;
+            transition: .2s ease;
+        }
+        .field:focus {
+            outline: none;
+            border-color: #FFE600;
+            background: #fff;
+            box-shadow: 4px 4px 0px #0055FF;
+        }
+        .output-box {
+            background: #FFFFC8;
+            border: 3px dashed #0055FF;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+        .glow {
+            box-shadow: 0 0 0 0 rgba(255,255,255,.3);
+            animation: pulseGlow 2.5s infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.15); }
+            50% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+        }
+    </style>
+</head>
+<body class="relative">
+    <div id="cheeseBackground" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <section class="main-card bg-white rounded-[28px] p-6 sm:p-8 flex flex-col glow">
+                <div class="flex items-center justify-between gap-3 mb-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 border-2 border-blue-500 text-blue-700 font-black text-xs uppercase tracking-wider">
+                        Report Generator
+                    </div>
+                    <div class="text-xs font-bold text-blue-800 bg-yellow-200 px-3 py-1 rounded-full border-2 border-blue-500">WD Kitty</div>
+                </div>
+
+                <h1 class="text-center text-2xl sm:text-3xl font-black uppercase text-blue-600 text-outline mb-6">
+                    Report WD Kitty
+                </h1>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">Web</label>
+                        <select id="webName" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                            <option value="KEJU4D">KEJU4D</option>
+                            <option value="CHEESE4D">CHEESE4D</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">User ID</label>
+                        <input id="userId" type="text" value="Anniisaa" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">Last DP</label>
+                        <input id="lastDp" type="text" value="249,000" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">WD</label>
+                        <input id="wdAmount" type="text" value="2,000,000" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">Sisa Saldo</label>
+                        <input id="sisaSaldo" type="text" value="262,197" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">Game</label>
+                        <input id="gameName" type="text" value="Video Slots" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">Total Deposit</label>
+                        <input id="totalDp" type="text" value="148,800,000 ( 360 )" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-blue-800 mb-2 uppercase">Total Withdraw</label>
+                        <input id="totalWd" type="text" value="71,240,000 ( 56 )" class="field w-full rounded-xl px-4 py-3 font-bold text-gray-900">
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button class="btn-cartoon flex-1 bg-blue-500 hover:bg-blue-600 text-white font-black uppercase py-4 rounded-xl" onclick="generateReport()">Generate Report</button>
+                </div>
+            </section>
+
+            <section class="main-card bg-white rounded-[28px] p-6 sm:p-8 flex flex-col">
+                <div class="flex items-center justify-between gap-3 mb-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-100 border-2 border-yellow-500 text-yellow-800 font-black text-xs uppercase tracking-wider">
+                        Live Preview
+                    </div>
+                    <div class="text-xs font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-full border-2 border-blue-500">Ready to Copy</div>
+                </div>
+
+                <h2 class="text-center text-2xl sm:text-3xl font-black uppercase text-blue-600 text-outline mb-6">
+                    Preview
+                </h2>
+
+                <div id="outputReport" class="output-box flex-1 rounded-2xl p-5 font-mono text-[15px] font-bold text-gray-900 min-h-[340px]"></div>
+
+                <div class="mt-6 flex gap-3">
+                    <button class="btn-cartoon flex-1 bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-black uppercase py-4 rounded-xl" onclick="copyReport()">Copy Report</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const cheeseBackground = document.getElementById('cheeseBackground');
+        const emoticons = ['🧀', '🧀', '🍿', '💛', '🧀'];
+
+        for (let i = 0; i < 20; i++) {
+            const emot = document.createElement('div');
+            emot.className = 'floating-cheese-emot';
+            emot.innerText = emoticons[Math.floor(Math.random() * emoticons.length)];
+            emot.style.left = Math.random() * 100 + 'vw';
+            emot.style.top = Math.random() * 100 + 'vh';
+            emot.style.animationDuration = (3 + Math.random() * 3) + 's';
+            emot.style.animationDelay = (Math.random() * -4) + 's';
+            emot.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+            cheeseBackground.appendChild(emot);
+        }
+
+        function generateReport() {
+            const webName = document.getElementById('webName').value;
+            const userId = document.getElementById('userId').value;
+            const lastDp = document.getElementById('lastDp').value;
+            const wdAmount = document.getElementById('wdAmount').value;
+            const sisaSaldo = document.getElementById('sisaSaldo').value;
+            const gameName = document.getElementById('gameName').value;
+            const totalDp = document.getElementById('totalDp').value;
+            const totalWd = document.getElementById('totalWd').value;
+
+            const reportText = `WEB          : ${webName}
+USER ID      : ${userId}
+LAST DP      : ${lastDp}
+WD           : ${wdAmount}
+SISA SALDO   : ${sisaSaldo}
+GAME         : ${gameName}
+Total Deposit : ${totalDp}
+Total Withdraw: ${totalWd}`;
+
+            document.getElementById('outputReport').innerText = reportText;
+        }
+
+        function copyReport() {
+            const outputText = document.getElementById('outputReport').innerText;
+            if (!outputText.trim()) {
+                alert('Silahkan klik Generate Report terlebih dahulu!');
+                return;
+            }
+            navigator.clipboard.writeText(outputText).then(() => {
+                alert('Laporan berhasil disalin!');
+            }).catch(() => {
+                alert('Gagal menyalin teks.');
+            });
+        }
+
+        window.onload = generateReport;
+    </script>
+</body>
+</html>
+apps-fileview.texmex_20260603.06_p1
+SEMOGA BISA KITTY.html
+Displaying SEMOGA BISA KITTY.html.
